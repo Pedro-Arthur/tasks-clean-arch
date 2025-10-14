@@ -25,15 +25,19 @@ src/
 ### Frontend (Angular)
 ```
 src/app/
-├── domain/               # Domain Layer
-│   ├── entities/        # Business entities
-│   ├── repositories/    # Repository interfaces
-│   └── use-cases/       # Use cases
-├── data/                # Data Layer
-│   └── repositories/    # HTTP repository implementations
-└── presentation/        # Presentation Layer
-    ├── components/      # Reusable components
-    └── pages/          # Application pages
+├── core/                 # Core Layer
+│   ├── interfaces/      # Generic interfaces
+│   └── utils/          # Abstract classes
+├── domain/              # Domain Layer
+│   ├── entities/       # Business entities
+│   ├── repositories/   # Repository interfaces + DTOs + DI tokens
+│   └── use-cases/      # Use cases
+├── data/               # Data Layer
+│   ├── mappers/        # Data transformation
+│   └── repositories/   # HTTP repository implementations
+└── presentation/       # Presentation Layer
+    ├── components/     # Reusable components
+    └── pages/         # Application pages
 ```
 
 ## 🚀 Technologies Used
