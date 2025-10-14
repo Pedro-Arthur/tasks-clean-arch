@@ -1,5 +1,8 @@
+import { InjectionToken } from '@angular/core';
+
 import { Observable } from 'rxjs';
-import { Task } from '../entities/task.entity';
+
+import { Task } from '@domain/entities/task.entity';
 
 export interface CreateTaskRequest {
   title: string;
@@ -7,16 +10,16 @@ export interface CreateTaskRequest {
   completed?: boolean;
 }
 
-export interface UpdateTaskRequest {
-  title?: string;
-  description?: string;
-  completed?: boolean;
+export type UpdateTaskRequest = Partial<CreateTaskRequest>;
+
+export interface TaskRepository {
+  findAll(): Observable<Task[]>;
+  findById(id: number): Observable<Task>;
+  create(task: CreateTaskRequest): Observable<Task>;
+  update(id: number, task: UpdateTaskRequest): Observable<Task>;
+  delete(id: number): Observable<void>;
 }
 
-export abstract class TaskRepository {
-  abstract findAll(): Observable<Task[]>;
-  abstract findById(id: number): Observable<Task>;
-  abstract create(task: CreateTaskRequest): Observable<Task>;
-  abstract update(id: number, task: UpdateTaskRequest): Observable<Task>;
-  abstract delete(id: number): Observable<void>;
-}
+export const TASK_REPOSITORY_TOKEN = new InjectionToken<TaskRepository>(
+  'TaskRepository'
+);

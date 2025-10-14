@@ -7,8 +7,9 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 
 import { routes } from './app.routes';
-import { TaskRepository } from './domain/repositories/task.repository';
-import { HttpTaskRepository } from './data/repositories/http-task.repository';
+
+import { TASK_REPOSITORY_TOKEN } from '@domain/repositories/task.repository';
+import { HttpTaskRepository } from '@data/repositories/http-task.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,8 +18,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     {
-      provide: TaskRepository,
-      useClass: HttpTaskRepository
-    }
+      provide: TASK_REPOSITORY_TOKEN,
+      useClass: HttpTaskRepository,
+    },
   ],
 };

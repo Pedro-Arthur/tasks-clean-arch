@@ -1,14 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+
 import { Observable } from 'rxjs';
-import { TaskRepository } from '../repositories/task.repository';
+
+import { UseCase } from '@core/interfaces/use-case.interface';
+import { TASK_REPOSITORY_TOKEN } from '@domain/repositories/task.repository';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class DeleteTaskUseCase {
-  constructor(private taskRepository: TaskRepository) {}
+export class DeleteTaskUseCase implements UseCase<number, void> {
+  private readonly taskRepository = inject(TASK_REPOSITORY_TOKEN);
 
-  execute(id: number): Observable<void> {
-    return this.taskRepository.delete(id);
+  execute(params: number): Observable<void> {
+    return this.taskRepository.delete(params);
   }
 }
