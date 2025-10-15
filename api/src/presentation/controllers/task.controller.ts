@@ -1,22 +1,23 @@
 import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
   Body,
+  Controller,
+  Delete,
+  Get,
+  NotFoundException,
   Param,
   ParseIntPipe,
-  HttpStatus,
-  HttpException,
+  Post,
+  Put,
 } from '@nestjs/common';
-import { CreateTaskDto } from '../../application/dtos/create-task.dto';
-import { UpdateTaskDto } from '../../application/dtos/update-task.dto';
-import { CreateTaskUseCase } from '../../application/use-cases/create-task.use-case';
-import { GetAllTasksUseCase } from '../../application/use-cases/get-all-tasks.use-case';
-import { GetTaskByIdUseCase } from '../../application/use-cases/get-task-by-id.use-case';
-import { UpdateTaskUseCase } from '../../application/use-cases/update-task.use-case';
-import { DeleteTaskUseCase } from '../../application/use-cases/delete-task.use-case';
+
+import { CreateTaskDto, UpdateTaskDto } from '@application/dtos';
+import {
+  CreateTaskUseCase,
+  DeleteTaskUseCase,
+  GetAllTasksUseCase,
+  GetTaskByIdUseCase,
+  UpdateTaskUseCase,
+} from '@application/use-cases';
 
 @Controller('tasks')
 export class TaskController {
@@ -36,9 +37,11 @@ export class TaskController {
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const task = await this.getTaskByIdUseCase.execute(id);
+
     if (!task) {
-      throw new HttpException('Task not found', HttpStatus.NOT_FOUND);
+      throw new NotFoundException('Tarefa não encontrada');
     }
+
     return task;
   }
 
@@ -52,19 +55,21 @@ export class TaskController {
     @Param('id', ParseIntPipe) id: number,
     @Body() updateTaskDto: UpdateTaskDto,
   ) {
-    const task = await this.updateTaskUseCase.execute(id, updateTaskDto);
-    if (!task) {
-      throw new HttpException('Task not found', HttpStatus.NOT_FOUND);
+    try {
+      return await this.updateTaskUseCase.execute({ id, updateTaskDto });
+    } catch {
+      throw new NotFoundException('Tarefa não encontrada');
     }
-    return task;
   }
 
   @Delete(':id')
   async remove(@Param('id', ParseIntPipe) id: number) {
-    const success = await this.deleteTaskUseCase.execute(id);
-    if (!success) {
-      throw new HttpException('Task not found', HttpStatus.NOT_FOUND);
+    try {
+      await this.deleteTaskUseCase.execute(id);
+
+      return { message: 'Tarefa deletada com sucesso' };
+    } catch {
+      throw new NotFoundException('Tarefa não encontrada');
     }
-    return { message: 'Task deleted successfully' };
   }
 }

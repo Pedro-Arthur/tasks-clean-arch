@@ -1,16 +1,5 @@
-import { IsString, IsOptional, IsBoolean, MaxLength } from 'class-validator';
+import { PartialType } from '@nestjs/mapped-types';
 
-export class UpdateTaskDto {
-  @IsOptional()
-  @IsString()
-  @MaxLength(255)
-  title?: string;
+import { CreateTaskDto } from './create-task.dto';
 
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  @IsOptional()
-  @IsBoolean()
-  completed?: boolean;
-}
+export class UpdateTaskDto extends PartialType(CreateTaskDto) {}

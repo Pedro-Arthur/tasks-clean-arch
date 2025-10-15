@@ -1,0 +1,1 @@
+export const TASK_REPOSITORY_TOKEN = Symbol('TASK_REPOSITORY');
