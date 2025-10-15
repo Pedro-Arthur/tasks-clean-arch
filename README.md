@@ -9,17 +9,21 @@ The project follows Clean Architecture principles on both backend and frontend:
 ### Backend (NestJS)
 ```
 src/
-├── domain/                 # Domain Layer
-│   ├── entities/          # Business entities
-│   └── repositories/      # Repository interfaces
-├── application/           # Application Layer
-│   ├── dtos/             # Data Transfer Objects
-│   └── use-cases/        # Use cases
-├── infrastructure/        # Infrastructure Layer
-│   ├── database/         # Prisma configuration
-│   └── repositories/     # Repository implementations
-└── presentation/          # Presentation Layer
-    └── controllers/      # REST controllers
+├── core/                   # Core Layer
+│   └── interfaces/        # Generic interfaces
+├── domain/                # Domain Layer
+│   ├── entities/         # Business entities
+│   └── repositories/     # Repository interfaces
+├── application/          # Application Layer
+│   ├── dtos/            # Data Transfer Objects
+│   ├── modules/         # NestJS modules configuration
+│   ├── tokens/          # Dependency injection tokens
+│   └── use-cases/       # Use cases
+├── infrastructure/       # Infrastructure Layer
+│   ├── database/        # Prisma service configuration
+│   └── repositories/    # Repository implementations
+└── presentation/         # Presentation Layer
+    └── controllers/     # REST controllers
 ```
 
 ### Frontend (Angular)
