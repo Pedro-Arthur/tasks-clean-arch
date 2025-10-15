@@ -7,25 +7,25 @@ import { Task } from '@domain/entities/task.entity';
   providedIn: 'root',
 })
 export class TaskMapper extends Mapper<any, Task> {
-  mapFrom(json: any): Task {
+  mapFrom(param: any): Task {
     return new Task(
-      json.id,
-      json.title,
-      json.description,
-      json.completed,
-      new Date(json.createdAt),
-      new Date(json.updatedAt)
+      param.id,
+      param.title,
+      param.description,
+      param.completed,
+      new Date(param.createdAt),
+      new Date(param.updatedAt)
     );
   }
 
-  mapTo(task: Task): any {
+  mapTo(param: Task): any {
     return {
-      id: task.id,
-      title: task.title,
-      description: task.description,
-      completed: task.completed,
-      createdAt: task.createdAt.toISOString(),
-      updatedAt: task.updatedAt.toISOString(),
+      id: param.id,
+      title: param.title,
+      description: param.description,
+      completed: param.completed,
+      createdAt: param.createdAt.toISOString(),
+      updatedAt: param.updatedAt.toISOString(),
     };
   }
 }
