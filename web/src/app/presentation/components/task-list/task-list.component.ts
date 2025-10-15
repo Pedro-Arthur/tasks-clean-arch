@@ -20,26 +20,27 @@ export class TaskListComponent implements OnInit {
   private readonly updateTaskUseCase = inject(UpdateTaskUseCase);
   private readonly deleteTaskUseCase = inject(DeleteTaskUseCase);
 
-  tasks = signal<Task[]>([]);
-  isLoading = signal(false);
-  editingTask = signal<number | null>(null);
+  protected readonly tasks = signal<Task[]>([]);
+  protected readonly isLoading = signal<boolean>(false);
+  protected readonly editingTaskId = signal<number | null>(null);
 
-  newTask = {
+  protected newTask = {
     title: '',
     description: '',
   };
 
-  editTask = {
+  protected editTask = {
     title: '',
     description: '',
   };
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadTasks();
   }
 
-  loadTasks() {
+  private loadTasks(): void {
     this.isLoading.set(true);
+
     this.getAllTasksUseCase.execute().subscribe({
       next: (tasks) => {
         this.tasks.set(tasks);
@@ -52,10 +53,11 @@ export class TaskListComponent implements OnInit {
     });
   }
 
-  createTask() {
+  protected createTask(): void {
     if (!this.newTask.title.trim()) return;
 
     this.isLoading.set(true);
+
     this.createTaskUseCase
       .execute({
         title: this.newTask.title.trim(),
@@ -74,20 +76,22 @@ export class TaskListComponent implements OnInit {
       });
   }
 
-  startEdit(task: Task) {
-    this.editingTask.set(task.id);
+  protected startEdit(task: Task): void {
+    this.editingTaskId.set(task.id);
+
     this.editTask = {
       title: task.title,
       description: task.description || '',
     };
   }
 
-  cancelEdit() {
-    this.editingTask.set(null);
+  protected cancelEdit(): void {
+    this.editingTaskId.set(null);
+
     this.editTask = { title: '', description: '' };
   }
 
-  updateTask(id: number) {
+  protected updateTask(id: number): void {
     if (!this.editTask.title.trim()) return;
 
     this.updateTaskUseCase
@@ -103,7 +107,9 @@ export class TaskListComponent implements OnInit {
           this.tasks.update((tasks) =>
             tasks.map((task) => (task.id === id ? updatedTask : task))
           );
-          this.editingTask.set(null);
+
+          this.editingTaskId.set(null);
+
           this.editTask = { title: '', description: '' };
         },
         error: (error) => {
@@ -112,7 +118,7 @@ export class TaskListComponent implements OnInit {
       });
   }
 
-  toggleCompleted(task: Task) {
+  protected toggleCompleted(task: Task): void {
     this.updateTaskUseCase
       .execute({
         id: task.id,
@@ -132,7 +138,7 @@ export class TaskListComponent implements OnInit {
       });
   }
 
-  deleteTask(id: number) {
+  protected deleteTask(id: number): void {
     if (!confirm('Tem certeza que deseja excluir esta tarefa?')) return;
 
     this.deleteTaskUseCase.execute(id).subscribe({
@@ -142,16 +148,6 @@ export class TaskListComponent implements OnInit {
       error: (error) => {
         console.error('Erro ao excluir tarefa:', error);
       },
-    });
-  }
-
-  formatDate(date: Date): string {
-    return date.toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
     });
   }
 }
